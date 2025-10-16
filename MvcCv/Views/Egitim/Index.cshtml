@@ -1,0 +1,36 @@
+﻿@using MvcCv.Models.Entity
+@model List<TblEgitimlerim>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Eğitim Listesi</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>BAŞLIK</th>
+        <th>ALT BAŞLIK</th>
+        <th>AÇIKLAMA</th>
+        <th>GNO</th>
+        <th>TARİH</th>
+        <th>SİL</th>
+        <th>GÜNCELLE</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.ID</td>
+            <td>@x.Baslik</td>
+            <td>@x.AltBaslik1</td>
+            <td>@x.AltBaslik2</td>
+            <td>@x.Tarih</td>
+            <td>@x.GNO</td>
+            <td><a href="/Egitim/EgitimSil/@x.ID" class="btn btn-outline-danger">SİL</a></td>
+            <td><a href="/Egitim/EgitimDuzenle/@x.ID" class="btn btn-outline-warning">GÜNCELLE</a></td>
+        </tr>
+    }
+</table>
+<a href="/Egitim/EgitimEkle/" class="btn btn-outline-success">YENİ EĞİTİM EKLE</a>
+
